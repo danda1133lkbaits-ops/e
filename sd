@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <title>System Status: 1%</title>
+    <style>
+        body { background: #0a0a0a; color: #00ff41; font-family: 'Courier New', Courier, monospace; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; overflow: hidden; }
+        .container { text-align: left; width: 80%; max-width: 600px; border: 1px solid #00ff41; padding: 20px; box-shadow: 0 0 15px rgba(0, 255, 65, 0.2); }
+        h1 { font-size: 1.2rem; margin-bottom: 20px; border-bottom: 1px solid #00ff41; padding-bottom: 10px; }
+        .progress-container { width: 100%; background: #1a1a1a; height: 25px; border: 1px solid #00ff41; margin: 20px 0; position: relative; }
+        .progress-bar { width: 1%; background: #00ff41; height: 100%; transition: width 2s ease-in-out; }
+        .status { margin-top: 10px; font-size: 0.9rem; }
+        .cursor { display: inline-block; width: 10px; height: 18px; background: #00ff41; animation: blink 1s infinite; vertical-align: middle; }
+        @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+        button { background: transparent; border: 1px solid #00ff41; color: #00ff41; padding: 10px 20px; cursor: pointer; font-family: inherit; margin-top: 20px; transition: 0.3s; }
+        button:hover { background: #00ff41; color: #000; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>> SYSTEM_DIAGNOSTIC: RELATIONSHIP_STATUS</h1>
+    <p>> Stav: Aktuálně dost napíču...</p>
+    <p>> Analýza: Hledám naději...</p>
+    
+    <div class="progress-container">
+        <div class="progress-bar" id="bar"></div>
+    </div>
+    
+    <div class="status">NADĚJE: <span id="percent">1</span>% <span class="cursor"></span></div>
+    
+    <p id="message" style="margin-top: 30px; display: none; color: #fff;">
+        I když je to teď error, tenhle projekt neukončuju. <br><br>
+        Každej den připíšeme kousek kódu, než budeme na 100 %. <br>
+        Dáme to, Báro. Spolu.
+    </p>
+
+    <button onclick="reboot()">SPUSTIT REBOOT?</button>
+</div>
+
+<script>
+    function reboot() {
+        let bar = document.getElementById('bar');
+        let percent = document.getElementById('percent');
+        let msg = document.getElementById('message');
+        
+        // Jen vizuální efekt, že se "něco děje", ale zůstane to na tom 1% jako symbol
+        bar.style.width = '5%'; 
+        setTimeout(() => {
+            percent.innerText = '1.0001';
+            msg.style.display = 'block';
+        }, 1000);
+    }
+</script>
+
+</body>
+</html>
